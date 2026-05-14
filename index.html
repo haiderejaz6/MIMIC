@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MIMIC Lab — Multiscale Intelligence for Materials, Innovation & Chemical Engineering</title>
+<meta name="description" content="Interdisciplinary computational research lab at SCME, NUST — integrating DFT, AI/ML, and CFD for materials and chemical engineering breakthroughs." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #070D1B;
+    --navy-mid: #0E1A30;
+    --navy-card: #111F38;
+    --teal: #00C9A7;
+    --teal-dim: #00957D;
+    --amber: #F5A623;
+    --white: #F0F4FF;
+    --muted: #7B92B4;
+    --border: rgba(0,201,167,0.15);
+    --font-display: 'Syne', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+    --font-body: 'Lora', Georgia, serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  /* Grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,201,167,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,201,167,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 4rem;
+    background: rgba(7,13,27,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-brand {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.2rem;
+    letter-spacing: 0.04em;
+    color: var(--teal);
+    text-decoration: none;
+  }
+
+  .nav-brand span { color: var(--white); font-weight: 400; font-size: 0.85rem; display: block; letter-spacing: 0.08em; margin-top: -2px; }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+  }
+
+  nav ul a {
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  nav ul a:hover { color: var(--teal); }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 4rem 4rem;
+    overflow: hidden;
+  }
+
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+  }
+
+  .hero-orb-1 {
+    width: 500px; height: 500px;
+    background: rgba(0,201,167,0.12);
+    top: -100px; right: -100px;
+    animation: pulse 8s ease-in-out infinite;
+  }
+
+  .hero-orb-2 {
+    width: 300px; height: 300px;
+    background: rgba(245,166,35,0.07);
+    bottom: 10%; left: 5%;
+    animation: pulse 10s ease-in-out 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.7; }
+  }
+
+  .hero-tag {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    color: var(--teal);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-tag::before { content: '// '; opacity: 0.5; }
+
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    max-width: 900px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  h1 .teal { color: var(--teal); }
+  h1 .outline {
+    -webkit-text-stroke: 1px var(--white);
+    color: transparent;
+  }
+
+  .hero-sub {
+    margin-top: 1.5rem;
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 560px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-actions {
+    margin-top: 2.5rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .btn {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0.75rem 2rem;
+    border-radius: 2px;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+
+  .btn-primary {
+    background: var(--teal);
+    color: var(--navy);
+  }
+
+  .btn-primary:hover {
+    background: #00F5CC;
+    transform: translateY(-2px);
+  }
+
+  .btn-outline {
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--teal);
+    color: var(--teal);
+    transform: translateY(-2px);
+  }
+
+  .hero-stats {
+    margin-top: 5rem;
+    display: flex;
+    gap: 3rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s 1s forwards;
+  }
+
+  .stat-item {}
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--teal);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 0.25rem;
+  }
+  .stat-div {
+    width: 1px;
+    background: var(--border);
+    align-self: stretch;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 6rem 4rem;
+  }
+
+  .section-tag {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    color: var(--teal);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-tag::before { content: '// '; opacity: 0.5; }
+
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    border-top: 1px solid var(--border);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    margin-top: 3rem;
+  }
+
+  .about-text p {
+    color: var(--muted);
+    margin-bottom: 1.25rem;
+  }
+
+  .about-text p strong {
+    color: var(--white);
+    font-style: normal;
+    font-weight: 500;
+  }
+
+  .about-pillars {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .pillar-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: rgba(0,201,167,0.03);
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .pillar-item:hover {
+    border-color: var(--teal-dim);
+    background: rgba(0,201,167,0.07);
+  }
+
+  .pillar-icon {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--teal);
+    background: rgba(0,201,167,0.1);
+    padding: 0.4rem 0.6rem;
+    border-radius: 2px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .pillar-title {
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 0.2rem;
+    letter-spacing: 0.02em;
+  }
+
+  .pillar-desc {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* ── RESEARCH ── */
+  #research {
+    background: linear-gradient(180deg, transparent 0%, rgba(0,201,167,0.03) 50%, transparent 100%);
+    border-top: 1px solid var(--border);
+  }
+
+  .research-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .research-card {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2rem;
+    background: var(--navy-card);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s, border-color 0.25s;
+  }
+
+  .research-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--teal-dim);
+  }
+
+  .research-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--teal);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .research-card:hover::before { transform: scaleX(1); }
+
+  .card-num {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--teal);
+    opacity: 0.6;
+    margin-bottom: 1.25rem;
+  }
+
+  .card-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  h3 {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    margin-bottom: 0.75rem;
+    color: var(--white);
+  }
+
+  .card-desc {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.65;
+    margin-bottom: 1.25rem;
+  }
+
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    padding: 0.25rem 0.6rem;
+    border-radius: 2px;
+    background: rgba(0,201,167,0.08);
+    color: var(--teal);
+    border: 1px solid rgba(0,201,167,0.2);
+  }
+
+  /* ── TEAM ── */
+  #team {
+    border-top: 1px solid var(--border);
+  }
+
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .team-card {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2rem;
+    background: var(--navy-card);
+    position: relative;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+
+  .team-card:hover {
+    border-color: var(--teal-dim);
+    transform: translateY(-3px);
+  }
+
+  .team-card.lead {
+    border-color: rgba(0,201,167,0.4);
+    background: linear-gradient(135deg, var(--navy-card) 60%, rgba(0,201,167,0.06));
+  }
+
+  .lead-badge {
+    position: absolute;
+    top: 1.25rem; right: 1.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--amber);
+    background: rgba(245,166,35,0.1);
+    border: 1px solid rgba(245,166,35,0.25);
+    padding: 0.2rem 0.6rem;
+    border-radius: 2px;
+  }
+
+  .team-avatar {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--teal-dim), rgba(0,201,167,0.3));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--navy);
+    margin-bottom: 1.25rem;
+    border: 2px solid rgba(0,201,167,0.3);
+  }
+
+  .team-name {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 0.2rem;
+  }
+
+  .team-title {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--teal);
+    margin-bottom: 0.15rem;
+  }
+
+  .team-dept {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 1.25rem;
+  }
+
+  .team-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 1rem 0;
+  }
+
+  .team-expertise-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.6rem;
+  }
+
+  .team-expertise {
+    font-size: 0.83rem;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  /* ── AFFILIATIONS ── */
+  #affiliations {
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .aff-strip {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4rem;
+    margin-top: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .aff-item {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+    text-transform: uppercase;
+  }
+
+  .aff-item:hover { color: var(--white); }
+
+  .aff-sep {
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--border);
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    border-top: 1px solid var(--border);
+  }
+
+  .contact-inner {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .contact-inner p {
+    color: var(--muted);
+    margin-bottom: 2rem;
+  }
+
+  .contact-email {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: var(--teal);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(0,201,167,0.3);
+    padding-bottom: 2px;
+    transition: border-color 0.2s;
+  }
+
+  .contact-email:hover { border-color: var(--teal); }
+
+  .contact-address {
+    margin-top: 2rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--border);
+    padding: 2rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-brand {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+    color: var(--teal);
+  }
+
+  .footer-note {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+
+  /* ── DIVIDER ── */
+  .section-divider {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0 4rem;
+    opacity: 0.3;
+  }
+  .section-divider::before, .section-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .section-divider span {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--teal);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    nav ul { gap: 1.2rem; }
+    section { padding: 4rem 1.5rem; }
+    #hero { padding: 7rem 1.5rem 3rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .research-grid { grid-template-columns: 1fr; }
+    .team-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 0.75rem; text-align: center; padding: 1.5rem; }
+    .hero-stats { gap: 1.5rem; }
+    .aff-strip { gap: 2rem; }
+    .section-divider { padding: 0 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-brand">
+    MIMIC
+    <span>Lab @ SCME · NUST</span>
+  </a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+
+  <p class="hero-tag">SCME · NUST · CoRISE — Islamabad, Pakistan</p>
+
+  <h1>
+    <span class="teal">Multiscale</span><br />
+    Intelligence for<br />
+    <span class="outline">Materials &amp; Engineering</span>
+  </h1>
+
+  <p class="hero-sub">
+    Bridging atomistic quantum chemistry, data-driven intelligence, and continuum fluid dynamics to accelerate discovery in catalysis, biofuels, and sustainable materials.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#research" class="btn btn-primary">Explore Research</a>
+    <a href="#team" class="btn btn-outline">Meet the Team</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Core PIs</div>
+    </div>
+    <div class="stat-div"></div>
+    <div class="stat-item">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Research Pillars</div>
+    </div>
+    <div class="stat-div"></div>
+    <div class="stat-item">
+      <div class="stat-num">∞</div>
+      <div class="stat-label">Scales of Inquiry</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-tag">About the Lab</p>
+  <h2>Where atoms meet algorithms<br />and equations meet insight.</h2>
+
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        <strong>MIMIC Lab</strong> — Multiscale Intelligence for Materials, Innovation &amp; Chemical Engineering — is an interdisciplinary computational research group established within the <strong>Centre for Research in Industrial &amp; Smart Engineering (CoRISE)</strong> at the School of Chemical and Materials Engineering, NUST.
+      </p>
+      <p>
+        Our core philosophy is that the most impactful engineering discoveries emerge at the intersection of scales — from quantum mechanical surface reactions to reactor-level process optimization. We pursue this vision by weaving together <strong>computational chemistry</strong>, <strong>artificial intelligence</strong>, and <strong>computational fluid dynamics</strong> into unified, predictive frameworks.
+      </p>
+      <p>
+        Beyond research, MIMIC Lab is committed to <strong>capacity building</strong>: training the next generation of Pakistani engineers in the cutting-edge computational methods that define modern chemical engineering practice.
+      </p>
+    </div>
+    <div class="about-pillars">
+      <div class="pillar-item">
+        <span class="pillar-icon">01</span>
+        <div>
+          <div class="pillar-title">Quantum → Molecular</div>
+          <div class="pillar-desc">DFT and ab initio methods reveal surface chemistry, reaction energetics, and material properties at the atomic scale.</div>
+        </div>
+      </div>
+      <div class="pillar-item">
+        <span class="pillar-icon">02</span>
+        <div>
+          <div class="pillar-title">Data → Models</div>
+          <div class="pillar-desc">Machine learning accelerates discovery by learning patterns across vast chemical and materials design spaces.</div>
+        </div>
+      </div>
+      <div class="pillar-item">
+        <span class="pillar-icon">03</span>
+        <div>
+          <div class="pillar-title">Mesoscale → Process</div>
+          <div class="pillar-desc">CFD and microkinetic models connect molecular-level understanding to real reactor design and process optimization.</div>
+        </div>
+      </div>
+      <div class="pillar-item">
+        <span class="pillar-icon">04</span>
+        <div>
+          <div class="pillar-title">Education → Impact</div>
+          <div class="pillar-desc">Training UG and graduate students in modern computational tools, building Pakistan's future engineering research capacity.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research">
+  <p class="section-tag">Research Pillars</p>
+  <h2>Three lenses. One mission.</h2>
+
+  <div class="research-grid">
+
+    <div class="research-card">
+      <div class="card-num">PILLAR 01</div>
+      <span class="card-icon">⚛</span>
+      <h3>Computational Chemistry &amp; Microkinetics</h3>
+      <p class="card-desc">
+        We apply Density Functional Theory (DFT), thermochemical analysis, and surface reaction network modeling to understand catalytic mechanisms and drive material discovery — from metal surfaces to complex oxide systems.
+      </p>
+      <div class="card-tags">
+        <span class="tag">DFT / VASP</span>
+        <span class="tag">QuantumEspresso</span>
+        <span class="tag">GAMESS</span>
+        <span class="tag">Microkinetics</span>
+        <span class="tag">kMC</span>
+        <span class="tag">LAMMPS</span>
+      </div>
+    </div>
+
+    <div class="research-card">
+      <div class="card-num">PILLAR 02</div>
+      <span class="card-icon">🤖</span>
+      <h3>Artificial Intelligence &amp; Machine Learning</h3>
+      <p class="card-desc">
+        Data-driven approaches — from graph neural networks to Gaussian process surrogates — enable rapid exploration of chemical and materials design spaces, and hybrid ML-mechanistic models that generalize beyond training data.
+      </p>
+      <div class="card-tags">
+        <span class="tag">PyTorch</span>
+        <span class="tag">Scikit-learn</span>
+        <span class="tag">TensorFlow</span>
+        <span class="tag">MATLAB/Simulink</span>
+        <span class="tag">Surrogate Models</span>
+      </div>
+    </div>
+
+    <div class="research-card">
+      <div class="card-num">PILLAR 03</div>
+      <span class="card-icon">🌊</span>
+      <h3>Computational Fluid Dynamics</h3>
+      <p class="card-desc">
+        Multiphase reactor modeling, fluidized bed simulation, and reactive flow analysis connect molecular-level chemistry to engineering-scale design — optimizing process performance for real industrial systems.
+      </p>
+      <div class="card-tags">
+        <span class="tag">ANSYS Fluent</span>
+        <span class="tag">OpenFOAM</span>
+        <span class="tag">COMSOL</span>
+        <span class="tag">Multiphase Flow</span>
+        <span class="tag">Reactive CFD</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="margin-top: 3rem; padding: 2rem; border: 1px solid var(--border); border-radius: 4px; background: rgba(0,201,167,0.03); display: flex; gap: 2rem; flex-wrap: wrap; align-items: flex-start;">
+    <div style="flex: 1; min-width: 220px;">
+      <p class="section-tag" style="margin-bottom: 0.5rem;">Application Domains</p>
+      <p style="font-size: 0.85rem; color: var(--muted); line-height: 1.7;">
+        Biomass conversion &amp; biofuels &nbsp;·&nbsp; Carbon capture &amp; utilization &nbsp;·&nbsp; Heterogeneous catalysis &nbsp;·&nbsp; Sustainable materials design &nbsp;·&nbsp; Process intensification
+      </p>
+    </div>
+    <div style="flex: 1; min-width: 220px;">
+      <p class="section-tag" style="margin-bottom: 0.5rem;">Computing Infrastructure</p>
+      <p style="font-size: 0.85rem; color: var(--muted); line-height: 1.7;">
+        Dedicated workstations &nbsp;·&nbsp; NUST HPC cluster integration &nbsp;·&nbsp; Project-funded compute nodes &nbsp;·&nbsp; National &amp; international collaborations
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <p class="section-tag">Principal Investigators</p>
+  <h2>The people behind the models.</h2>
+
+  <div class="team-grid">
+
+    <div class="team-card lead">
+      <span class="lead-badge">Lead PI</span>
+      <div class="team-avatar">NA</div>
+      <div class="team-name">Dr. Muhammad Nouman Aslam Khan</div>
+      <div class="team-title">Associate Professor</div>
+      <div class="team-dept">Chemical Engineering · SCME, NUST</div>
+      <hr class="team-divider" />
+      <div class="team-expertise-label">Research Focus</div>
+      <div class="team-expertise">Artificial intelligence and machine learning applied to engineering systems; data-driven process modeling; hybrid ML-mechanistic frameworks.</div>
+    </div>
+
+    <div class="team-card">
+      <div class="team-avatar">HE</div>
+      <div class="team-name">Dr. Haider Ejaz</div>
+      <div class="team-title">Assistant Professor</div>
+      <div class="team-dept">Chemical Engineering · SCME, NUST</div>
+      <hr class="team-divider" />
+      <div class="team-expertise-label">Research Focus</div>
+      <div class="team-expertise">Density functional theory, computational chemistry, microkinetic modeling; multiscale simulation from atomic to process scale.</div>
+    </div>
+
+    <div class="team-card">
+      <div class="team-avatar">MN</div>
+      <div class="team-name">Dr. Muhammad Nouman</div>
+      <div class="team-title">Assistant Professor</div>
+      <div class="team-dept">Chemical Engineering · SCME, NUST</div>
+      <hr class="team-divider" />
+      <div class="team-expertise-label">Research Focus</div>
+      <div class="team-expertise">Computational fluid dynamics and multiphase systems; fluidized bed reactors; reactive flow simulation and process optimization.</div>
+    </div>
+
+  </div>
+
+  <p style="margin-top: 2.5rem; font-size: 0.85rem; color: var(--muted); font-style: italic; text-align: center;">
+    Graduate and undergraduate students interested in joining MIMIC Lab are encouraged to reach out to any of the PIs directly.
+  </p>
+</section>
+
+<!-- AFFILIATIONS -->
+<section id="affiliations">
+  <p class="section-tag">Institutional Home</p>
+  <h2>Grounded in NUST. Reaching globally.</h2>
+  <div class="aff-strip">
+    <a href="https://nust.edu.pk" class="aff-item" target="_blank" rel="noopener">NUST</a>
+    <div class="aff-sep"></div>
+    <a href="#" class="aff-item">SCME</a>
+    <div class="aff-sep"></div>
+    <a href="#" class="aff-item">CoRISE</a>
+    <div class="aff-sep"></div>
+    <span class="aff-item" style="cursor: default;">Islamabad, PK</span>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <p class="section-tag" style="text-align:center;">Get in Touch</p>
+    <h2>Collaborate. Inquire. Discover.</h2>
+    <p>
+      Whether you are a prospective student, industry partner, or researcher interested in collaboration — we welcome meaningful conversations.
+    </p>
+    <a href="mailto:mimic-lab@scme.nust.edu.pk" class="contact-email">mimic-lab@scme.nust.edu.pk</a>
+    <div class="contact-address">
+      School of Chemical and Materials Engineering (SCME)<br />
+      National University of Sciences and Technology (NUST)<br />
+      H-12, Islamabad — 44000, Pakistan
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">MIMIC Lab</div>
+  <div class="footer-note">© 2025 · SCME, NUST · All rights reserved</div>
+</footer>
+
+</body>
+</html>
