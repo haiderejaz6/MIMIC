@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>MIMIC Lab — Multiscale Intelligence for Materials, Innovation & Chemical Engineering</title>
 <meta name="description" content="Interdisciplinary computational research lab at SCME, NUST — integrating DFT, AI/ML, and CFD for materials and chemical engineering breakthroughs." />
+<link rel="icon" type="image/png" sizes="64x64" href="assets/logos/favicon-64.png" />
+<link rel="apple-touch-icon" href="assets/logos/apple-touch-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -73,15 +75,29 @@
   }
 
   .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
     font-family: var(--font-display);
     font-weight: 800;
     font-size: 1.2rem;
     letter-spacing: 0.04em;
     color: var(--accent);
     text-decoration: none;
+    flex-shrink: 0;
   }
 
-  .nav-brand span { color: var(--ink); font-weight: 400; font-size: 0.85rem; display: block; letter-spacing: 0.08em; margin-top: -2px; white-space: nowrap; }
+  .nav-logo { height: 40px; width: auto; display: block; }
+
+  .nav-brand-sub {
+    color: var(--ink);
+    font-weight: 400;
+    font-size: 0.85rem;
+    display: block;
+    letter-spacing: 0.08em;
+    margin-top: -2px;
+    white-space: nowrap;
+  }
 
   nav ul {
     list-style: none;
@@ -194,11 +210,8 @@
     animation: fadeUp 0.8s 0.4s forwards;
   }
 
-  h1 .teal { color: var(--accent); }
-  h1 .outline {
-    -webkit-text-stroke: 1px var(--ink);
-    color: transparent;
-  }
+  /* The five letters that spell MIMIC. */
+  h1 .cap { color: var(--accent); }
 
   .hero-sub {
     margin-top: 1.5rem;
@@ -641,23 +654,30 @@
     flex-wrap: wrap;
   }
 
-  .aff-item {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 1rem;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-    text-decoration: none;
-    transition: color 0.2s;
-    text-transform: uppercase;
+  .aff-logo {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 0.75rem;
+    border-radius: 4px;
+    transition: transform 0.2s, background 0.2s;
   }
 
-  .aff-item:hover { color: var(--ink); }
+  .aff-logo:hover, .aff-logo:focus-visible {
+    transform: translateY(-2px);
+    background: var(--tint);
+  }
 
-  .aff-sep {
-    width: 4px; height: 4px;
-    border-radius: 50%;
-    background: var(--border);
+  .aff-logo img {
+    height: 62px;
+    width: auto;
+    display: block;
+  }
+
+  .aff-note {
+    margin-top: 2rem;
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.7;
   }
 
   /* ── CONTACT ── */
@@ -1001,8 +1021,8 @@
   }
 
   /* ── RESPONSIVE ── */
-  /* Eight nav items no longer clear the wordmark below this width. */
-  @media (max-width: 1100px) {
+  /* Eight nav items no longer clear the brand lockup below this width. */
+  @media (max-width: 1160px) {
     nav { flex-wrap: wrap; padding: 0.75rem 1.5rem; }
 
     .nav-burger { display: flex; }
@@ -1042,7 +1062,8 @@
     .team-grid { grid-template-columns: 1fr; }
     footer { flex-direction: column; gap: 0.75rem; text-align: center; padding: 1.5rem; }
     .hero-stats { gap: 1.5rem; }
-    .aff-strip { gap: 2rem; }
+    .aff-strip { gap: 1rem; }
+    .aff-logo img { height: 42px; }
     .section-divider { padding: 0 1.5rem; }
   }
 </style>
@@ -1052,8 +1073,11 @@
 <!-- NAV -->
 <nav aria-label="Primary">
   <a href="#hero" class="nav-brand">
-    MIMIC
-    <span>Lab @ SCME · NUST</span>
+    <img class="nav-logo" src="assets/logos/mimic-mark.png" alt="" width="320" height="232" />
+    <span class="nav-brand-text">
+      MIMIC
+      <span class="nav-brand-sub">Lab @ SCME · NUST</span>
+    </span>
   </a>
   <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu" />
   <label for="nav-toggle" class="nav-burger" aria-hidden="true">
@@ -1079,8 +1103,9 @@
   <p class="hero-tag">SCME · NUST · CoRISE — Islamabad, Pakistan</p>
 
   <h1>
-    <span class="teal">Multiscale Intelligence</span> for<br />
-    <span class="outline">Materials, Innovation<br />&amp; Chemical Engineering</span>
+    <span class="cap">M</span>ultiscale <span class="cap">I</span>ntelligence for<br />
+    <span class="cap">M</span>aterials, <span class="cap">I</span>nnovation<br />
+    &amp; <span class="cap">C</span>hemical Engineering
   </h1>
 
   <p class="hero-sub">
@@ -1444,14 +1469,17 @@
   <p class="section-tag">Institutional Home</p>
   <h2>Grounded in NUST. Reaching globally.</h2>
   <div class="aff-strip">
-    <a href="https://nust.edu.pk" class="aff-item" target="_blank" rel="noopener">NUST</a>
-    <div class="aff-sep"></div>
-    <a href="#" class="aff-item">SCME</a>
-    <div class="aff-sep"></div>
-    <a href="#" class="aff-item">CoRISE</a>
-    <div class="aff-sep"></div>
-    <span class="aff-item" style="cursor: default;">Islamabad, PK</span>
+    <a href="https://nust.edu.pk" class="aff-logo" target="_blank" rel="noopener">
+      <img src="assets/logos/nust.png" alt="National University of Sciences and Technology" />
+    </a>
+    <a href="https://scme.nust.edu.pk/" class="aff-logo" target="_blank" rel="noopener">
+      <img src="assets/logos/scme.png" alt="School of Chemical and Materials Engineering" />
+    </a>
   </div>
+  <p class="aff-note">
+    Centre for Research in Industrial &amp; Smart Engineering (CoRISE)
+    &nbsp;·&nbsp; H-12, Islamabad, Pakistan
+  </p>
 </section>
 
 <!-- CONTACT -->
