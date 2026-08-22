@@ -186,10 +186,10 @@
   h1 {
     font-family: var(--font-display);
     font-weight: 800;
-    font-size: clamp(3rem, 7vw, 6rem);
-    line-height: 1.0;
+    font-size: clamp(2.3rem, 5vw, 4.4rem);
+    line-height: 1.06;
     letter-spacing: -0.02em;
-    max-width: 900px;
+    max-width: 1040px;
     opacity: 0;
     animation: fadeUp 0.8s 0.4s forwards;
   }
@@ -744,6 +744,91 @@
     color: var(--accent);
   }
 
+  /* ── PROJECTS ── */
+  #projects {
+    border-top: 1px solid var(--border);
+    background: linear-gradient(180deg, transparent 0%, rgba(0,201,167,0.06) 50%, transparent 100%);
+  }
+
+  .project-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .project-card {
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 4px;
+    padding: 2rem;
+    background: var(--surface);
+    transition: border-color 0.25s, transform 0.25s;
+  }
+
+  .project-card:hover { border-color: var(--accent-dim); transform: translateY(-3px); }
+
+  .project-num {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    opacity: 0.85;
+    margin-bottom: 1rem;
+  }
+
+  .project-title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+    max-width: 820px;
+  }
+
+  .project-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.6rem;
+  }
+
+  .project-objectives {
+    margin: 0 0 1.75rem 1.1rem;
+    padding: 0;
+  }
+
+  .project-objectives li {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.65;
+    margin-bottom: 0.4rem;
+  }
+
+  .project-objectives li::marker { color: var(--accent); }
+
+  .project-team { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+  .project-pi {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    padding: 0.35rem 0.7rem;
+    border-radius: 2px;
+    background: var(--tint);
+    color: var(--accent);
+    border: 1px solid var(--accent-line);
+  }
+
+  .project-pi.is-lead {
+    background: rgba(245,166,35,0.16);
+    color: var(--amber);
+    border-color: rgba(138,90,0,0.32);
+  }
+
   /* ── STUDENTS & ALUMNI ── */
   #students { border-top: 1px solid var(--border); }
 
@@ -916,8 +1001,8 @@
   }
 
   /* ── RESPONSIVE ── */
-  /* Seven nav items no longer fit on one line below this width. */
-  @media (max-width: 1024px) {
+  /* Eight nav items no longer clear the wordmark below this width. */
+  @media (max-width: 1100px) {
     nav { flex-wrap: wrap; padding: 0.75rem 1.5rem; }
 
     .nav-burger { display: flex; }
@@ -977,6 +1062,7 @@
   <ul>
     <li><a href="#about">About</a></li>
     <li><a href="#research">Research</a></li>
+    <li><a href="#projects">Projects</a></li>
     <li><a href="#team">Team</a></li>
     <li><a href="#students">Students</a></li>
     <li><a href="#alumni">Alumni</a></li>
@@ -993,9 +1079,8 @@
   <p class="hero-tag">SCME · NUST · CoRISE — Islamabad, Pakistan</p>
 
   <h1>
-    <span class="teal">Multiscale</span><br />
-    Intelligence for<br />
-    <span class="outline">Materials &amp; Engineering</span>
+    <span class="teal">Multiscale Intelligence</span> for<br />
+    <span class="outline">Materials, Innovation<br />&amp; Chemical Engineering</span>
   </h1>
 
   <p class="hero-sub">
@@ -1084,23 +1169,6 @@
 
     <div class="research-card">
       <div class="card-num">PILLAR 01</div>
-      <span class="card-icon">⚛</span>
-      <h3>Computational Chemistry &amp; Microkinetics</h3>
-      <p class="card-desc">
-        We apply Density Functional Theory (DFT), thermochemical analysis, and surface reaction network modeling to understand catalytic mechanisms and drive material discovery — from metal surfaces to complex oxide systems.
-      </p>
-      <div class="card-tags">
-        <span class="tag">DFT / VASP</span>
-        <span class="tag">QuantumEspresso</span>
-        <span class="tag">GAMESS</span>
-        <span class="tag">Microkinetics</span>
-        <span class="tag">kMC</span>
-        <span class="tag">LAMMPS</span>
-      </div>
-    </div>
-
-    <div class="research-card">
-      <div class="card-num">PILLAR 02</div>
       <span class="card-icon">🤖</span>
       <h3>Artificial Intelligence &amp; Machine Learning</h3>
       <p class="card-desc">
@@ -1116,7 +1184,7 @@
     </div>
 
     <div class="research-card">
-      <div class="card-num">PILLAR 03</div>
+      <div class="card-num">PILLAR 02</div>
       <span class="card-icon">🌊</span>
       <h3>Computational Fluid Dynamics</h3>
       <p class="card-desc">
@@ -1128,6 +1196,23 @@
         <span class="tag">COMSOL</span>
         <span class="tag">Multiphase Flow</span>
         <span class="tag">Reactive CFD</span>
+      </div>
+    </div>
+
+    <div class="research-card">
+      <div class="card-num">PILLAR 03</div>
+      <span class="card-icon">⚛</span>
+      <h3>Computational Chemistry &amp; Microkinetics</h3>
+      <p class="card-desc">
+        We apply Density Functional Theory (DFT), thermochemical analysis, and surface reaction network modeling to understand catalytic mechanisms and drive material discovery — from metal surfaces to complex oxide systems.
+      </p>
+      <div class="card-tags">
+        <span class="tag">DFT / VASP</span>
+        <span class="tag">QuantumEspresso</span>
+        <span class="tag">GAMESS</span>
+        <span class="tag">Microkinetics</span>
+        <span class="tag">kMC</span>
+        <span class="tag">LAMMPS</span>
       </div>
     </div>
 
@@ -1146,6 +1231,50 @@
         Dedicated workstations &nbsp;·&nbsp; NUST HPC cluster integration &nbsp;·&nbsp; Project-funded compute nodes &nbsp;·&nbsp; National &amp; international collaborations
       </p>
     </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-tag">Funded Research</p>
+  <h2>Projects.</h2>
+
+  <div class="project-list">
+
+    <div class="project-card">
+      <div class="project-num">PROJECT 01</div>
+      <div class="project-title">
+        Development of Next Generation Pathways Leading to Just Energy Transition and Industrial Deep Decarbonization
+      </div>
+      <div class="project-label">Objectives</div>
+      <ul class="project-objectives">
+        <li>Hybrid CFD–AI driven predictive modelling for carbon capture and utilization.</li>
+      </ul>
+      <div class="project-label">Investigators</div>
+      <div class="project-team">
+        <span class="project-pi is-lead">Dr. Muhammad Nouman Aslam Khan · PI</span>
+        <span class="project-pi">Dr. Nouman Ahmad</span>
+        <span class="project-pi">Dr. Haider Ejaz</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">PROJECT 02</div>
+      <div class="project-title">
+        Indigenous Colloidal Preparation and Characterization Platform for Cellulose-Based Additives in Paint Applications
+      </div>
+      <div class="project-label">Objectives</div>
+      <ul class="project-objectives">
+        <li>Design, construct, and validate a small-volume colloidal preparation and monitoring system.</li>
+        <li>Develop predictive models for paint-relevant colloidal systems.</li>
+      </ul>
+      <div class="project-label">Investigators</div>
+      <div class="project-team">
+        <span class="project-pi is-lead">Dr. Haider Ejaz · PI</span>
+        <span class="project-pi">Dr. Muhammad Nouman Aslam Khan</span>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -1176,6 +1305,22 @@
 
     <div class="team-card">
       <div class="team-photo">
+        <span class="team-initials" aria-hidden="true">NA</span>
+        <img src="assets/team/nouman-ahmad.jpg" alt="Dr. Nouman Ahmad" loading="lazy" onerror="this.remove()" />
+      </div>
+      <div class="team-name">Dr. Nouman Ahmad</div>
+      <div class="team-title">Assistant Professor</div>
+      <div class="team-dept">Chemical Engineering · SCME, NUST</div>
+      <hr class="team-divider" />
+      <div class="team-expertise-label">Research Focus</div>
+      <div class="team-expertise">Computational fluid dynamics and multiphase systems; fluidized bed reactors; reactive flow simulation and process optimization.</div>
+      <div class="team-links">
+        <a class="team-link" href="https://scme.nust.edu.pk/faculty/dr.-nouman-ahmad/" target="_blank" rel="noopener">SCME Profile</a>
+      </div>
+    </div>
+
+    <div class="team-card">
+      <div class="team-photo">
         <span class="team-initials" aria-hidden="true">HE</span>
         <img src="assets/team/haider-ejaz.jpg" alt="Dr. Haider Ejaz" loading="lazy" onerror="this.remove()" />
       </div>
@@ -1192,22 +1337,6 @@
       </div>
     </div>
 
-    <div class="team-card">
-      <div class="team-photo">
-        <span class="team-initials" aria-hidden="true">NA</span>
-        <img src="assets/team/nouman-ahmad.jpg" alt="Dr. Nouman Ahmad" loading="lazy" onerror="this.remove()" />
-      </div>
-      <div class="team-name">Dr. Nouman Ahmad</div>
-      <div class="team-title">Assistant Professor</div>
-      <div class="team-dept">Chemical Engineering · SCME, NUST</div>
-      <hr class="team-divider" />
-      <div class="team-expertise-label">Research Focus</div>
-      <div class="team-expertise">Computational fluid dynamics and multiphase systems; fluidized bed reactors; reactive flow simulation and process optimization.</div>
-      <div class="team-links">
-        <a class="team-link" href="https://scme.nust.edu.pk/faculty/dr.-nouman-ahmad/" target="_blank" rel="noopener">SCME Profile</a>
-      </div>
-    </div>
-
   </div>
 
   <p style="margin-top: 2.5rem; font-size: 0.85rem; color: var(--muted); font-style: italic; text-align: center;">
@@ -1220,28 +1349,36 @@
   <p class="section-tag">Research Group</p>
   <h2>Students &amp; researchers.</h2>
 
-  <!-- To add a student, copy one .person-card block and delete .roster-empty below.
-       .person-meta takes the degree and start year, e.g. "PhD · 2024–" or "MS · 2025–".
-  <div class="people-grid">
-    <div class="person-card">
-      <div class="person-name">Full Name</div>
-      <div class="person-meta">PhD · 2024–</div>
-      <div class="person-topic">Thesis topic in one line. Supervisor: Dr. Surname.</div>
-    </div>
-  </div>
-  -->
+  <!-- To add a student, copy one .person-card block.
+       .person-meta takes the degree and start year, e.g. "PhD · 2024–". -->
 
-  <div class="roster-empty">
-    <p>
-      The MIMIC Lab student roster is being finalised and will be listed here.
-    </p>
-    <p>
-      We are actively recruiting MS and PhD students with an interest in DFT, machine
-      learning for chemical systems, and reactive CFD. Prior programming experience is
-      welcome but not required — we train from the ground up.
-    </p>
-    <a href="#contact" class="btn btn-primary">Enquire About Positions</a>
+  <div class="people-grid">
+
+    <div class="person-card">
+      <div class="person-name">Jawad Gul Qazi</div>
+      <div class="person-meta">PhD Student</div>
+      <div class="person-topic">Biomass carbonization.</div>
+    </div>
+
+    <div class="person-card">
+      <div class="person-name">Noor ul Ain</div>
+      <div class="person-meta">PhD Student</div>
+      <div class="person-topic">Metal recovery from wastewater.</div>
+    </div>
+
+    <div class="person-card">
+      <div class="person-name">Sara Nazir</div>
+      <div class="person-meta">PhD Student</div>
+      <div class="person-topic">CFD for fluidization.</div>
+    </div>
+
   </div>
+
+  <p class="pub-note">
+    We are recruiting MS and PhD students interested in DFT, machine learning for
+    chemical systems, and reactive CFD. Reach out to any of the PIs directly.
+  </p>
+
 </section>
 
 <!-- ALUMNI -->
@@ -1323,9 +1460,11 @@
     <p class="section-tag" style="text-align:center;">Get in Touch</p>
     <h2>Collaborate. Inquire. Discover.</h2>
     <p>
-      Whether you are a prospective student, industry partner, or researcher interested in collaboration — we welcome meaningful conversations.
+      Whether you are a prospective student, industry partner, or researcher interested in
+      collaboration — we welcome meaningful conversations. The quickest route is to contact
+      any of the principal investigators directly through their
+      <a href="#team" class="contact-email">faculty profiles</a>.
     </p>
-    <a href="mailto:mimic-lab@scme.nust.edu.pk" class="contact-email">mimic-lab@scme.nust.edu.pk</a>
     <div class="contact-address">
       School of Chemical and Materials Engineering (SCME)<br />
       National University of Sciences and Technology (NUST)<br />
