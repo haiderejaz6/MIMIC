@@ -7,30 +7,38 @@
 <meta name="description" content="Interdisciplinary computational research lab at SCME, NUST — integrating DFT, AI/ML, and CFD for materials and chemical engineering breakthroughs." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --navy: #070D1B;
-    --navy-mid: #0E1A30;
-    --navy-card: #111F38;
-    --teal: #00C9A7;
-    --teal-dim: #00957D;
-    --amber: #F5A623;
-    --white: #F0F4FF;
-    --muted: #7B92B4;
-    --border: rgba(0,201,167,0.15);
-    --font-display: 'Syne', sans-serif;
+    /* Light palette. Every text pair below is >= 4.5:1 on its own
+       background; --accent-bright is a fill only, never text. */
+    --bg: #FAF9F5;
+    --surface: #FFFFFF;
+    --ink: #101A2C;
+    --muted: #56637A;
+    --accent: #00695C;
+    --accent-deep: #004F44;
+    --accent-dim: #00897B;
+    --accent-bright: #00C9A7;
+    --on-accent: #062420;
+    --amber: #8A5A00;
+    --border: rgba(16,26,44,0.14);
+    --border-strong: rgba(16,26,44,0.22);
+    --tint: rgba(0,201,167,0.07);
+    --tint-strong: rgba(0,201,167,0.14);
+    --accent-line: rgba(0,105,92,0.30);
+    --font-display: 'Newsreader', Georgia, serif;
     --font-mono: 'IBM Plex Mono', monospace;
-    --font-body: 'Lora', Georgia, serif;
+    --font-body: 'Newsreader', Georgia, serif;
   }
 
   html { scroll-behavior: smooth; }
 
   body {
-    background: var(--navy);
-    color: var(--white);
+    background: var(--bg);
+    color: var(--ink);
     font-family: var(--font-body);
     font-size: 16px;
     line-height: 1.75;
@@ -43,8 +51,8 @@
     position: fixed;
     inset: 0;
     background-image:
-      linear-gradient(rgba(0,201,167,0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(0,201,167,0.04) 1px, transparent 1px);
+      linear-gradient(rgba(16,26,44,0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(16,26,44,0.045) 1px, transparent 1px);
     background-size: 48px 48px;
     pointer-events: none;
     z-index: 0;
@@ -59,7 +67,7 @@
     align-items: center;
     justify-content: space-between;
     padding: 1rem 4rem;
-    background: rgba(7,13,27,0.85);
+    background: rgba(250,249,245,0.88);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
   }
@@ -69,16 +77,16 @@
     font-weight: 800;
     font-size: 1.2rem;
     letter-spacing: 0.04em;
-    color: var(--teal);
+    color: var(--accent);
     text-decoration: none;
   }
 
-  .nav-brand span { color: var(--white); font-weight: 400; font-size: 0.85rem; display: block; letter-spacing: 0.08em; margin-top: -2px; }
+  .nav-brand span { color: var(--ink); font-weight: 400; font-size: 0.85rem; display: block; letter-spacing: 0.08em; margin-top: -2px; white-space: nowrap; }
 
   nav ul {
     list-style: none;
     display: flex;
-    gap: 2rem;
+    gap: 1.4rem;
   }
 
   nav ul a {
@@ -92,7 +100,37 @@
     transition: color 0.2s;
   }
 
-  nav ul a:hover { color: var(--teal); }
+  nav ul a:hover, nav ul a:focus-visible { color: var(--accent); }
+
+  /* Mobile menu toggle: CSS-only, so the page keeps working without JS.
+     Both the checkbox and the burger are hidden at desktop widths. */
+  .nav-toggle { display: none; }
+
+  .nav-burger {
+    display: none;
+    width: 44px; height: 44px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 5px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .nav-burger span {
+    display: block;
+    width: 24px; height: 2px;
+    background: var(--accent);
+    transition: transform 0.25s, opacity 0.25s;
+  }
+
+  .nav-toggle:focus-visible + .nav-burger {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+  /* Anchor targets must clear the fixed nav when jumped to. */
+  section { scroll-margin-top: 96px; }
 
   /* ── HERO ── */
   #hero {
@@ -115,14 +153,14 @@
 
   .hero-orb-1 {
     width: 500px; height: 500px;
-    background: rgba(0,201,167,0.12);
+    background: rgba(0,201,167,0.16);
     top: -100px; right: -100px;
     animation: pulse 8s ease-in-out infinite;
   }
 
   .hero-orb-2 {
     width: 300px; height: 300px;
-    background: rgba(245,166,35,0.07);
+    background: rgba(245,166,35,0.09);
     bottom: 10%; left: 5%;
     animation: pulse 10s ease-in-out 2s infinite;
   }
@@ -136,14 +174,14 @@
     font-family: var(--font-mono);
     font-size: 0.75rem;
     letter-spacing: 0.18em;
-    color: var(--teal);
+    color: var(--accent);
     text-transform: uppercase;
     margin-bottom: 1.5rem;
     opacity: 0;
     animation: fadeUp 0.8s 0.2s forwards;
   }
 
-  .hero-tag::before { content: '// '; opacity: 0.5; }
+  .hero-tag::before { content: '// '; opacity: 0.7; }
 
   h1 {
     font-family: var(--font-display);
@@ -156,9 +194,9 @@
     animation: fadeUp 0.8s 0.4s forwards;
   }
 
-  h1 .teal { color: var(--teal); }
+  h1 .teal { color: var(--accent); }
   h1 .outline {
-    -webkit-text-stroke: 1px var(--white);
+    -webkit-text-stroke: 1px var(--ink);
     color: transparent;
   }
 
@@ -194,12 +232,12 @@
   }
 
   .btn-primary {
-    background: var(--teal);
-    color: var(--navy);
+    background: var(--accent);
+    color: #FFFFFF;
   }
 
-  .btn-primary:hover {
-    background: #00F5CC;
+  .btn-primary:hover, .btn-primary:focus-visible {
+    background: var(--accent-deep);
     transform: translateY(-2px);
   }
 
@@ -209,8 +247,8 @@
   }
 
   .btn-outline:hover {
-    border-color: var(--teal);
-    color: var(--teal);
+    border-color: var(--accent);
+    color: var(--accent);
     transform: translateY(-2px);
   }
 
@@ -228,7 +266,7 @@
     font-family: var(--font-display);
     font-size: 2.2rem;
     font-weight: 800;
-    color: var(--teal);
+    color: var(--accent);
     line-height: 1;
   }
   .stat-label {
@@ -261,12 +299,12 @@
     font-family: var(--font-mono);
     font-size: 0.72rem;
     letter-spacing: 0.18em;
-    color: var(--teal);
+    color: var(--accent);
     text-transform: uppercase;
     margin-bottom: 0.75rem;
   }
 
-  .section-tag::before { content: '// '; opacity: 0.5; }
+  .section-tag::before { content: '// '; opacity: 0.7; }
 
   h2 {
     font-family: var(--font-display);
@@ -296,7 +334,7 @@
   }
 
   .about-text p strong {
-    color: var(--white);
+    color: var(--ink);
     font-style: normal;
     font-weight: 500;
   }
@@ -314,20 +352,20 @@
     padding: 1.25rem;
     border: 1px solid var(--border);
     border-radius: 4px;
-    background: rgba(0,201,167,0.03);
+    background: var(--tint);
     transition: border-color 0.2s, background 0.2s;
   }
 
   .pillar-item:hover {
-    border-color: var(--teal-dim);
-    background: rgba(0,201,167,0.07);
+    border-color: var(--accent-dim);
+    background: var(--tint-strong);
   }
 
   .pillar-icon {
     font-family: var(--font-mono);
     font-size: 0.75rem;
     font-weight: 500;
-    color: var(--teal);
+    color: var(--accent);
     background: rgba(0,201,167,0.1);
     padding: 0.4rem 0.6rem;
     border-radius: 2px;
@@ -340,7 +378,7 @@
     font-family: var(--font-display);
     font-size: 0.9rem;
     font-weight: 700;
-    color: var(--white);
+    color: var(--ink);
     margin-bottom: 0.2rem;
     letter-spacing: 0.02em;
   }
@@ -353,7 +391,7 @@
 
   /* ── RESEARCH ── */
   #research {
-    background: linear-gradient(180deg, transparent 0%, rgba(0,201,167,0.03) 50%, transparent 100%);
+    background: linear-gradient(180deg, transparent 0%, rgba(0,201,167,0.06) 50%, transparent 100%);
     border-top: 1px solid var(--border);
   }
 
@@ -368,7 +406,7 @@
     border: 1px solid var(--border);
     border-radius: 4px;
     padding: 2rem;
-    background: var(--navy-card);
+    background: var(--surface);
     position: relative;
     overflow: hidden;
     transition: transform 0.25s, border-color 0.25s;
@@ -376,7 +414,7 @@
 
   .research-card:hover {
     transform: translateY(-4px);
-    border-color: var(--teal-dim);
+    border-color: var(--accent-dim);
   }
 
   .research-card::before {
@@ -384,7 +422,7 @@
     position: absolute;
     top: 0; left: 0; right: 0;
     height: 2px;
-    background: var(--teal);
+    background: var(--accent);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 0.3s;
@@ -396,8 +434,8 @@
     font-family: var(--font-mono);
     font-size: 0.7rem;
     letter-spacing: 0.15em;
-    color: var(--teal);
-    opacity: 0.6;
+    color: var(--accent);
+    opacity: 0.85;
     margin-bottom: 1.25rem;
   }
 
@@ -413,7 +451,7 @@
     font-weight: 700;
     letter-spacing: 0.01em;
     margin-bottom: 0.75rem;
-    color: var(--white);
+    color: var(--ink);
   }
 
   .card-desc {
@@ -435,9 +473,9 @@
     letter-spacing: 0.08em;
     padding: 0.25rem 0.6rem;
     border-radius: 2px;
-    background: rgba(0,201,167,0.08);
-    color: var(--teal);
-    border: 1px solid rgba(0,201,167,0.2);
+    background: var(--tint-strong);
+    color: var(--accent);
+    border: 1px solid var(--accent-line);
   }
 
   /* ── TEAM ── */
@@ -456,19 +494,19 @@
     border: 1px solid var(--border);
     border-radius: 4px;
     padding: 2rem;
-    background: var(--navy-card);
+    background: var(--surface);
     position: relative;
     transition: border-color 0.25s, transform 0.25s;
   }
 
   .team-card:hover {
-    border-color: var(--teal-dim);
+    border-color: var(--accent-dim);
     transform: translateY(-3px);
   }
 
   .team-card.lead {
-    border-color: rgba(0,201,167,0.4);
-    background: linear-gradient(135deg, var(--navy-card) 60%, rgba(0,201,167,0.06));
+    border-color: var(--accent-dim);
+    background: linear-gradient(135deg, var(--surface) 60%, rgba(0,201,167,0.10));
   }
 
   .lead-badge {
@@ -479,32 +517,77 @@
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--amber);
-    background: rgba(245,166,35,0.1);
-    border: 1px solid rgba(245,166,35,0.25);
+    background: rgba(245,166,35,0.16);
+    border: 1px solid rgba(138,90,0,0.32);
     padding: 0.2rem 0.6rem;
     border-radius: 2px;
   }
 
-  .team-avatar {
-    width: 56px; height: 56px;
+  .team-photo {
+    position: relative;
+    width: 84px; height: 84px;
     border-radius: 50%;
-    background: linear-gradient(135deg, var(--teal-dim), rgba(0,201,167,0.3));
+    background: linear-gradient(135deg, var(--accent-dim), var(--accent-bright));
     display: flex;
     align-items: center;
     justify-content: center;
+    margin-bottom: 1.25rem;
+    border: 2px solid var(--accent-line);
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  /* Initials sit underneath the photo and show through if it is absent. */
+  .team-initials {
     font-family: var(--font-display);
     font-weight: 800;
-    font-size: 1.1rem;
-    color: var(--navy);
-    margin-bottom: 1.25rem;
-    border: 2px solid rgba(0,201,167,0.3);
+    font-size: 1.6rem;
+    color: var(--on-accent);
+  }
+
+  .team-photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .team-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
+
+  .team-link {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 0 0.7rem;
+    min-height: 34px;
+    display: inline-flex;
+    align-items: center;
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+  }
+
+  .team-link:hover, .team-link:focus-visible {
+    color: var(--accent);
+    border-color: var(--accent-dim);
+    background: var(--tint);
   }
 
   .team-name {
     font-family: var(--font-display);
     font-size: 1.05rem;
     font-weight: 700;
-    color: var(--white);
+    color: var(--ink);
     margin-bottom: 0.2rem;
   }
 
@@ -512,7 +595,7 @@
     font-family: var(--font-mono);
     font-size: 0.72rem;
     letter-spacing: 0.08em;
-    color: var(--teal);
+    color: var(--accent);
     margin-bottom: 0.15rem;
   }
 
@@ -569,7 +652,7 @@
     text-transform: uppercase;
   }
 
-  .aff-item:hover { color: var(--white); }
+  .aff-item:hover { color: var(--ink); }
 
   .aff-sep {
     width: 4px; height: 4px;
@@ -596,14 +679,14 @@
   .contact-email {
     font-family: var(--font-mono);
     font-size: 0.9rem;
-    color: var(--teal);
+    color: var(--accent);
     text-decoration: none;
-    border-bottom: 1px solid rgba(0,201,167,0.3);
+    border-bottom: 1px solid var(--accent-line);
     padding-bottom: 2px;
     transition: border-color 0.2s;
   }
 
-  .contact-email:hover { border-color: var(--teal); }
+  .contact-email:hover { border-color: var(--accent); }
 
   .contact-address {
     margin-top: 2rem;
@@ -628,7 +711,7 @@
     font-weight: 800;
     font-size: 0.9rem;
     letter-spacing: 0.04em;
-    color: var(--teal);
+    color: var(--accent);
   }
 
   .footer-note {
@@ -658,14 +741,216 @@
     font-family: var(--font-mono);
     font-size: 0.65rem;
     letter-spacing: 0.15em;
-    color: var(--teal);
+    color: var(--accent);
+  }
+
+  /* ── STUDENTS & ALUMNI ── */
+  #students { border-top: 1px solid var(--border); }
+
+  #alumni {
+    border-top: 1px solid var(--border);
+    background: linear-gradient(180deg, transparent 0%, rgba(0,201,167,0.06) 50%, transparent 100%);
+  }
+
+  .people-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+    gap: 1.25rem;
+    margin-top: 3rem;
+  }
+
+  .person-card {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.5rem;
+    background: var(--surface);
+    transition: border-color 0.25s, transform 0.25s;
+  }
+
+  .person-card:hover { border-color: var(--accent-dim); transform: translateY(-3px); }
+
+  .person-name {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.35rem;
+  }
+
+  .person-meta {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+
+  .person-topic { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+  /* Alumni are denser than current students: a row per person, not a card. */
+  .alumni-list { margin-top: 3rem; border-top: 1px solid var(--border); }
+
+  .alumni-row {
+    display: grid;
+    grid-template-columns: 1.1fr 0.7fr 1.4fr;
+    gap: 1.5rem;
+    padding: 1.1rem 0.5rem;
+    border-bottom: 1px solid var(--border);
+    align-items: baseline;
+    transition: background 0.2s;
+  }
+
+  .alumni-row:hover { background: var(--tint); }
+
+  .alumni-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--ink);
+  }
+
+  .alumni-degree {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .alumni-now { font-size: 0.85rem; color: var(--muted); }
+
+  /* Shown while a roster has no entries yet. Delete once cards are added. */
+  .roster-empty {
+    margin-top: 3rem;
+    padding: 2.75rem 2rem;
+    border: 1px dashed var(--accent-line);
+    border-radius: 4px;
+    background: var(--tint);
+    text-align: center;
+  }
+
+  .roster-empty p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    max-width: 540px;
+    margin: 0 auto 1.5rem;
+  }
+
+  .roster-empty p:last-child { margin-bottom: 0; }
+
+  /* ── PUBLICATIONS ── */
+  #publications { border-top: 1px solid var(--border); }
+
+  .pub-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .pub-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.75rem;
+    background: var(--surface);
+    text-decoration: none;
+    transition: border-color 0.25s, transform 0.25s, background 0.25s;
+  }
+
+  a.pub-card:hover, a.pub-card:focus-visible {
+    border-color: var(--accent-dim);
+    transform: translateY(-4px);
+    background: linear-gradient(135deg, var(--surface) 60%, rgba(0,201,167,0.10));
+  }
+
+  .pub-card-label {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    opacity: 0.85;
+    margin-bottom: 1rem;
+  }
+
+  .pub-card-name {
+    font-family: var(--font-display);
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+    margin-bottom: 0.4rem;
+  }
+
+  .pub-card-focus {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.55;
+    margin-bottom: 1.5rem;
+  }
+
+  .pub-card-cta {
+    margin-top: auto;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .pub-card.is-pending {
+    border-style: dashed;
+    background: transparent;
+  }
+  .pub-card.is-pending .pub-card-cta { color: var(--muted); }
+
+  .pub-note {
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-style: italic;
+    text-align: center;
   }
 
   /* ── RESPONSIVE ── */
+  /* Seven nav items no longer fit on one line below this width. */
+  @media (max-width: 1024px) {
+    nav { flex-wrap: wrap; padding: 0.75rem 1.5rem; }
+
+    .nav-burger { display: flex; }
+
+    nav ul {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      gap: 0;
+      margin-top: 0.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .nav-toggle:checked ~ ul { display: flex; }
+
+    nav ul li { border-bottom: 1px solid var(--border); }
+    nav ul li:last-child { border-bottom: none; }
+
+    nav ul a {
+      display: flex;
+      align-items: center;
+      min-height: 48px;
+      font-size: 0.9rem;
+    }
+
+    .nav-toggle:checked ~ .nav-burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-toggle:checked ~ .nav-burger span:nth-child(2) { opacity: 0; }
+    .nav-toggle:checked ~ .nav-burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  }
+
   @media (max-width: 900px) {
-    nav { padding: 1rem 1.5rem; }
-    nav ul { gap: 1.2rem; }
-    section { padding: 4rem 1.5rem; }
+    section { padding: 4rem 1.5rem; scroll-margin-top: 76px; }
+    .alumni-row { grid-template-columns: 1fr; gap: 0.35rem; padding: 1.1rem 0.25rem; }
     #hero { padding: 7rem 1.5rem 3rem; }
     .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
     .research-grid { grid-template-columns: 1fr; }
@@ -680,15 +965,22 @@
 <body>
 
 <!-- NAV -->
-<nav>
+<nav aria-label="Primary">
   <a href="#hero" class="nav-brand">
     MIMIC
     <span>Lab @ SCME · NUST</span>
   </a>
+  <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu" />
+  <label for="nav-toggle" class="nav-burger" aria-hidden="true">
+    <span></span><span></span><span></span>
+  </label>
   <ul>
     <li><a href="#about">About</a></li>
     <li><a href="#research">Research</a></li>
     <li><a href="#team">Team</a></li>
+    <li><a href="#students">Students</a></li>
+    <li><a href="#alumni">Alumni</a></li>
+    <li><a href="#publications">Publications</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
 </nav>
@@ -841,7 +1133,7 @@
 
   </div>
 
-  <div style="margin-top: 3rem; padding: 2rem; border: 1px solid var(--border); border-radius: 4px; background: rgba(0,201,167,0.03); display: flex; gap: 2rem; flex-wrap: wrap; align-items: flex-start;">
+  <div style="margin-top: 3rem; padding: 2rem; border: 1px solid var(--border); border-radius: 4px; background: var(--tint); display: flex; gap: 2rem; flex-wrap: wrap; align-items: flex-start;">
     <div style="flex: 1; min-width: 220px;">
       <p class="section-tag" style="margin-bottom: 0.5rem;">Application Domains</p>
       <p style="font-size: 0.85rem; color: var(--muted); line-height: 1.7;">
@@ -866,39 +1158,147 @@
 
     <div class="team-card lead">
       <span class="lead-badge">Lead PI</span>
-      <div class="team-avatar">NA</div>
+      <div class="team-photo">
+        <span class="team-initials" aria-hidden="true">NAK</span>
+        <img src="assets/team/nouman-aslam-khan.jpg" alt="Dr. Muhammad Nouman Aslam Khan" loading="lazy" onerror="this.remove()" />
+      </div>
       <div class="team-name">Dr. Muhammad Nouman Aslam Khan</div>
       <div class="team-title">Associate Professor</div>
       <div class="team-dept">Chemical Engineering · SCME, NUST</div>
       <hr class="team-divider" />
       <div class="team-expertise-label">Research Focus</div>
       <div class="team-expertise">Artificial intelligence and machine learning applied to engineering systems; data-driven process modeling; hybrid ML-mechanistic frameworks.</div>
+      <div class="team-links">
+        <a class="team-link" href="https://scme.nust.edu.pk/faculty/muhammad-nouman-aslam-khan/" target="_blank" rel="noopener">SCME Profile</a>
+        <a class="team-link" href="https://scholar.google.com/citations?user=InlW-IwAAAAJ&amp;hl=en" target="_blank" rel="noopener">Scholar</a>
+      </div>
     </div>
 
     <div class="team-card">
-      <div class="team-avatar">HE</div>
+      <div class="team-photo">
+        <span class="team-initials" aria-hidden="true">HE</span>
+        <img src="assets/team/haider-ejaz.jpg" alt="Dr. Haider Ejaz" loading="lazy" onerror="this.remove()" />
+      </div>
       <div class="team-name">Dr. Haider Ejaz</div>
       <div class="team-title">Assistant Professor</div>
       <div class="team-dept">Chemical Engineering · SCME, NUST</div>
       <hr class="team-divider" />
       <div class="team-expertise-label">Research Focus</div>
       <div class="team-expertise">Density functional theory, computational chemistry, microkinetic modeling; multiscale simulation from atomic to process scale.</div>
+      <div class="team-links">
+        <a class="team-link" href="https://scme.nust.edu.pk/faculty/haider-ejaz/" target="_blank" rel="noopener">SCME Profile</a>
+        <a class="team-link" href="https://scholar.google.com/citations?user=rcIUG0oAAAAJ&amp;hl=en" target="_blank" rel="noopener">Scholar</a>
+        <a class="team-link" href="mailto:haider.ejaz@scme.nust.edu.pk">Email</a>
+      </div>
     </div>
 
     <div class="team-card">
-      <div class="team-avatar">MN</div>
-      <div class="team-name">Dr. Muhammad Nouman</div>
+      <div class="team-photo">
+        <span class="team-initials" aria-hidden="true">NA</span>
+        <img src="assets/team/nouman-ahmad.jpg" alt="Dr. Nouman Ahmad" loading="lazy" onerror="this.remove()" />
+      </div>
+      <div class="team-name">Dr. Nouman Ahmad</div>
       <div class="team-title">Assistant Professor</div>
       <div class="team-dept">Chemical Engineering · SCME, NUST</div>
       <hr class="team-divider" />
       <div class="team-expertise-label">Research Focus</div>
       <div class="team-expertise">Computational fluid dynamics and multiphase systems; fluidized bed reactors; reactive flow simulation and process optimization.</div>
+      <div class="team-links">
+        <a class="team-link" href="https://scme.nust.edu.pk/faculty/dr.-nouman-ahmad/" target="_blank" rel="noopener">SCME Profile</a>
+      </div>
     </div>
 
   </div>
 
   <p style="margin-top: 2.5rem; font-size: 0.85rem; color: var(--muted); font-style: italic; text-align: center;">
     Graduate and undergraduate students interested in joining MIMIC Lab are encouraged to reach out to any of the PIs directly.
+  </p>
+</section>
+
+<!-- STUDENTS -->
+<section id="students">
+  <p class="section-tag">Research Group</p>
+  <h2>Students &amp; researchers.</h2>
+
+  <!-- To add a student, copy one .person-card block and delete .roster-empty below.
+       .person-meta takes the degree and start year, e.g. "PhD · 2024–" or "MS · 2025–".
+  <div class="people-grid">
+    <div class="person-card">
+      <div class="person-name">Full Name</div>
+      <div class="person-meta">PhD · 2024–</div>
+      <div class="person-topic">Thesis topic in one line. Supervisor: Dr. Surname.</div>
+    </div>
+  </div>
+  -->
+
+  <div class="roster-empty">
+    <p>
+      The MIMIC Lab student roster is being finalised and will be listed here.
+    </p>
+    <p>
+      We are actively recruiting MS and PhD students with an interest in DFT, machine
+      learning for chemical systems, and reactive CFD. Prior programming experience is
+      welcome but not required — we train from the ground up.
+    </p>
+    <a href="#contact" class="btn btn-primary">Enquire About Positions</a>
+  </div>
+</section>
+
+<!-- ALUMNI -->
+<section id="alumni">
+  <p class="section-tag">Where They Are Now</p>
+  <h2>Alumni.</h2>
+
+  <!-- To add an alumnus, copy one .alumni-row block and delete .roster-empty below.
+  <div class="alumni-list">
+    <div class="alumni-row">
+      <div class="alumni-name">Full Name</div>
+      <div class="alumni-degree">MS · 2024</div>
+      <div class="alumni-now">Current role, organisation</div>
+    </div>
+  </div>
+  -->
+
+  <div class="roster-empty">
+    <p>
+      MIMIC Lab is newly established, and this section will track our graduates as they
+      complete their degrees and move into industry, doctoral study, and research posts.
+    </p>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <p class="section-tag">Publications</p>
+  <h2>What we have published.</h2>
+
+  <div class="pub-grid">
+
+    <a class="pub-card" href="https://scholar.google.com/citations?user=InlW-IwAAAAJ&amp;hl=en" target="_blank" rel="noopener">
+      <div class="pub-card-label">Google Scholar</div>
+      <div class="pub-card-name">Dr. Muhammad Nouman Aslam Khan</div>
+      <div class="pub-card-focus">AI and machine learning for engineering systems; data-driven process modeling.</div>
+      <div class="pub-card-cta">View publications →</div>
+    </a>
+
+    <a class="pub-card" href="https://scholar.google.com/citations?user=rcIUG0oAAAAJ&amp;hl=en" target="_blank" rel="noopener">
+      <div class="pub-card-label">Google Scholar</div>
+      <div class="pub-card-name">Dr. Haider Ejaz</div>
+      <div class="pub-card-focus">Density functional theory, computational chemistry, microkinetic modeling.</div>
+      <div class="pub-card-cta">View publications →</div>
+    </a>
+
+    <div class="pub-card is-pending">
+      <div class="pub-card-label">Google Scholar</div>
+      <div class="pub-card-name">Dr. Nouman Ahmad</div>
+      <div class="pub-card-focus">Computational fluid dynamics, multiphase systems, fluidized bed reactors.</div>
+      <div class="pub-card-cta">Profile link to follow</div>
+    </div>
+
+  </div>
+
+  <p class="pub-note">
+    A curated list of MIMIC Lab publications will replace these profile links as the group's joint output grows.
   </p>
 </section>
 
