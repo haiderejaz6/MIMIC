@@ -485,19 +485,64 @@
     border-radius: 2px;
   }
 
-  .team-avatar {
-    width: 56px; height: 56px;
+  .team-photo {
+    position: relative;
+    width: 84px; height: 84px;
     border-radius: 50%;
     background: linear-gradient(135deg, var(--teal-dim), rgba(0,201,167,0.3));
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 1.1rem;
-    color: var(--navy);
     margin-bottom: 1.25rem;
     border: 2px solid rgba(0,201,167,0.3);
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  /* Initials sit underneath the photo and show through if it is absent. */
+  .team-initials {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.6rem;
+    color: var(--navy);
+  }
+
+  .team-photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .team-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
+
+  .team-link {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 0 0.7rem;
+    min-height: 34px;
+    display: inline-flex;
+    align-items: center;
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+  }
+
+  .team-link:hover, .team-link:focus-visible {
+    color: var(--teal);
+    border-color: var(--teal-dim);
+    background: rgba(0,201,167,0.06);
   }
 
   .team-name {
@@ -866,33 +911,54 @@
 
     <div class="team-card lead">
       <span class="lead-badge">Lead PI</span>
-      <div class="team-avatar">NA</div>
+      <div class="team-photo">
+        <span class="team-initials" aria-hidden="true">NAK</span>
+        <img src="assets/team/nouman-aslam-khan.jpg" alt="Dr. Muhammad Nouman Aslam Khan" loading="lazy" onerror="this.remove()" />
+      </div>
       <div class="team-name">Dr. Muhammad Nouman Aslam Khan</div>
       <div class="team-title">Associate Professor</div>
       <div class="team-dept">Chemical Engineering · SCME, NUST</div>
       <hr class="team-divider" />
       <div class="team-expertise-label">Research Focus</div>
       <div class="team-expertise">Artificial intelligence and machine learning applied to engineering systems; data-driven process modeling; hybrid ML-mechanistic frameworks.</div>
+      <div class="team-links">
+        <a class="team-link" href="https://scme.nust.edu.pk/faculty/dr.-muhammad-nouman-aslam-khan/" target="_blank" rel="noopener">SCME Profile</a>
+        <a class="team-link" href="https://scholar.google.com/citations?user=InlW-IwAAAAJ" target="_blank" rel="noopener">Scholar</a>
+      </div>
     </div>
 
     <div class="team-card">
-      <div class="team-avatar">HE</div>
+      <div class="team-photo">
+        <span class="team-initials" aria-hidden="true">HE</span>
+        <img src="assets/team/haider-ejaz.jpg" alt="Dr. Haider Ejaz" loading="lazy" onerror="this.remove()" />
+      </div>
       <div class="team-name">Dr. Haider Ejaz</div>
       <div class="team-title">Assistant Professor</div>
       <div class="team-dept">Chemical Engineering · SCME, NUST</div>
       <hr class="team-divider" />
       <div class="team-expertise-label">Research Focus</div>
       <div class="team-expertise">Density functional theory, computational chemistry, microkinetic modeling; multiscale simulation from atomic to process scale.</div>
+      <div class="team-links">
+        <a class="team-link" href="https://scme.nust.edu.pk/faculty/dr.-haider-ejaz/" target="_blank" rel="noopener">SCME Profile</a>
+        <a class="team-link" href="mailto:haider.ejaz@scme.nust.edu.pk">Email</a>
+      </div>
     </div>
 
     <div class="team-card">
-      <div class="team-avatar">MN</div>
-      <div class="team-name">Dr. Muhammad Nouman</div>
+      <div class="team-photo">
+        <span class="team-initials" aria-hidden="true">NA</span>
+        <img src="assets/team/nouman-ahmad.jpg" alt="Dr. Nouman Ahmad" loading="lazy" onerror="this.remove()" />
+      </div>
+      <div class="team-name">Dr. Nouman Ahmad</div>
       <div class="team-title">Assistant Professor</div>
       <div class="team-dept">Chemical Engineering · SCME, NUST</div>
       <hr class="team-divider" />
       <div class="team-expertise-label">Research Focus</div>
       <div class="team-expertise">Computational fluid dynamics and multiphase systems; fluidized bed reactors; reactive flow simulation and process optimization.</div>
+      <div class="team-links">
+        <a class="team-link" href="https://scme.nust.edu.pk/faculty/dr.-nouman-ahmad/" target="_blank" rel="noopener">SCME Profile</a>
+        <a class="team-link" href="https://scholar.google.com/citations?user=xqfuuJUAAAAJ" target="_blank" rel="noopener">Scholar</a>
+      </div>
     </div>
 
   </div>
